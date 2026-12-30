@@ -260,7 +260,7 @@ export class AnimalAcousticSynthesizer {
     const osc = ctx.createOscillator(), osc2 = ctx.createOscillator(), filter = ctx.createBiquadFilter(), gain = ctx.createGain();
     osc.type = 'triangle'; osc.frequency.setValueAtTime(1150, ctx.currentTime);
     osc2.type = 'sine'; osc2.frequency.setValueAtTime(2800, ctx.currentTime);
-    filter.type = 'bandpass'; filter.frequency.setValueAtTime(1200, ctx.currentTime); filter.Q.setValueAtTime(12);
+    filter.type = 'bandpass'; filter.frequency.setValueAtTime(1200, ctx.currentTime); filter.Q.setValueAtTime(12, ctx.currentTime);
     gain.gain.setValueAtTime(0.01, ctx.currentTime);
     gain.gain.linearRampToValueAtTime(0.35, ctx.currentTime + 0.005);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
@@ -303,7 +303,7 @@ export class AnimalAcousticSynthesizer {
     const osc = ctx.createOscillator(), filter = ctx.createBiquadFilter(), gain = ctx.createGain();
     osc.type = 'sawtooth'; osc.frequency.setValueAtTime(1300, ctx.currentTime);
     osc.frequency.exponentialRampToValueAtTime(250, ctx.currentTime + 0.28);
-    filter.type = 'bandpass'; filter.frequency.setValueAtTime(900, ctx.currentTime); filter.Q.setValueAtTime(5);
+    filter.type = 'bandpass'; filter.frequency.setValueAtTime(900, ctx.currentTime); filter.Q.setValueAtTime(5, ctx.currentTime);
     gain.gain.setValueAtTime(0.01, ctx.currentTime);
     gain.gain.linearRampToValueAtTime(0.28, ctx.currentTime + 0.04);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
