@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { CardItem, ItemCategory } from '../types';
 import { ALL_CARDS, UI_TEXT } from '../content/language';
 import { audioService } from '../content/audio';
-import { Volume2, Lock, Sparkles, Star } from 'lucide-react';
+import { Volume2, Lock } from 'lucide-react';
 
 interface FlashcardsProps {
   unlockedCardIds: string[];

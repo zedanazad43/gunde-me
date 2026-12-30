@@ -2,7 +2,7 @@ import React from 'react';
 import { Building, PlayerState } from '../types';
 import { audioService } from '../content/audio';
 import confetti from 'canvas-confetti';
-import { Hammer, Sparkles, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import { Hammer, CheckCircle2 } from 'lucide-react';
 
 interface VillageViewProps {
   buildings: Building[];

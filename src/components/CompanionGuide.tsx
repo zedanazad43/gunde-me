@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CompanionGuide, COMPANION_GUIDES } from '../content/language.ts';
 import { audioService, animalSynth } from '../content/audio.ts';
-import { Volume2, Sparkles, RefreshCw, X, MessageCircle } from 'lucide-react';
+import { RefreshCw, X } from 'lucide-react';
 
 interface CompanionGuideProps {
   currentCompanion: CompanionGuide;
@@ -24,12 +24,7 @@ export const CompanionGuideWidget: React.FC<CompanionGuideProps> = ({
     // Play animal cry + speak catchphrase
     animalSynth.playAnimalSound(currentCompanion.id);
     setTimeout(() => {
-      audioService.speakKurdishWord(
-        currentCompanion.catchphrase,
-        undefined,
-        currentCompanion.voicePitch,
-        currentCompanion.voiceRate
-      );
+      audioService.speakCompanion(currentCompanion.catchphrase, currentCompanion);
     }, 600);
   };
 
@@ -114,12 +109,7 @@ export const CompanionGuideWidget: React.FC<CompanionGuideProps> = ({
                       onSelectCompanion(comp);
                       animalSynth.playAnimalSound(comp.id);
                       setTimeout(() => {
-                        audioService.speakKurdishWord(
-                          comp.greetings,
-                          undefined,
-                          comp.voicePitch,
-                          comp.voiceRate
-                        );
+                        audioService.speakCompanion(comp.greetings, comp);
                       }, 600);
                       setIsModalOpen(false);
                     }}

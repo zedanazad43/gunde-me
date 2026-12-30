@@ -121,11 +121,13 @@ CARTOON_EPISODES.forEach((ep) => {
     assert(!ARABIC_REGEX.test(h.description), `Cartoon desc '${h.description}' has no Arabic characters`);
     assert(!ARABIC_REGEX.test(h.narration), `Cartoon narration '${h.narration}' has no Arabic characters`);
   });
-  assert(!ARABIC_REGEX.test(ep.quizQuestion.question), `Cartoon quiz question for '${ep.title}' has no Arabic characters`);
-  ep.quizQuestion.options.forEach((o) => {
-    assert(!ARABIC_REGEX.test(o.text), `Cartoon quiz option '${o.text}' has no Arabic characters`);
-    assert(!ARABIC_REGEX.test(o.phonetic), `Cartoon quiz option phonetic '${o.phonetic}' has no Arabic characters`);
-  });
+  if (ep.quizQuestion) {
+    assert(!ARABIC_REGEX.test(ep.quizQuestion.question), `Cartoon quiz question for '${ep.title}' has no Arabic characters`);
+    ep.quizQuestion.options.forEach((o) => {
+      assert(!ARABIC_REGEX.test(o.text), `Cartoon quiz option '${o.text}' has no Arabic characters`);
+      assert(!ARABIC_REGEX.test(o.phonetic), `Cartoon quiz option phonetic '${o.phonetic}' has no Arabic characters`);
+    });
+  }
 });
 
 // Also scan standalone.html directly

@@ -3,7 +3,7 @@ import { CardItem } from '../types';
 import { ALL_CARDS, UI_TEXT } from '../content/language';
 import { audioService } from '../content/audio';
 import confetti from 'canvas-confetti';
-import { Volume2, Sparkles, Check, X, RefreshCw, Trophy } from 'lucide-react';
+import { Volume2, Check, X, RefreshCw, Trophy } from 'lucide-react';
 
 interface QuizModeProps {
   onWinReward: (coins: number, energy: number, unlockedCardId: string) => void;

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { audioService } from '../content/audio';
 import confetti from 'canvas-confetti';
-import { Sparkles, Trophy } from 'lucide-react';
 
 interface RaidModalProps {
   isOpen: boolean;

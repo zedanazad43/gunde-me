@@ -83,7 +83,7 @@ export const App: React.FC = () => {
     const item = TOUCHABLE_ITEMS[itemId];
     if (item) {
       setSpeechBubble({ text: item.name, phonetic: item.phonetic });
-      audioService.speakKurdishWord(item.name, item.phonetic, item.wordId);
+      audioService.speakKurdishWord(item.name, item.phonetic);
     }
   };
 
@@ -212,7 +212,7 @@ export const App: React.FC = () => {
           text: `Gund qediya! Derbasî Asta ${player.villageLevel + 1} bûyî!`,
           phonetic: "Gund"
         });
-        audioService.speakCompanion(`Pîroz be! Te gund qedand û derbasî Asta ${player.villageLevel + 1} bûyî!`, companion, true);
+        audioService.speakCompanion(`Pîroz be! Te gund qedand û derbasî Asta ${player.villageLevel + 1} bûyî!`, companion);
       }
     }, 500);
   };

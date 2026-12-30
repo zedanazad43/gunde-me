@@ -1,9 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { WheelReward, PlayerState, CardItem } from '../types';
-import { WHEEL_REWARDS, ALL_CARDS, UI_TEXT } from '../content/language';
+import { WHEEL_REWARDS, ALL_CARDS } from '../content/language';
 import { audioService } from '../content/audio';
 import confetti from 'canvas-confetti';
-import { Sparkles, Zap, Trophy, ShieldCheck, Gift } from 'lucide-react';
+import { Zap } from 'lucide-react';
 
 interface SpinWheelProps {
   player: PlayerState;
@@ -38,7 +38,7 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ player, onReward, onDeduct
     const targetReward = WHEEL_REWARDS[targetIndex];
 
     // Play tick sound rhythmically during spin
-    let tickInterval: NodeJS.Timeout | null = null;
+    let tickInterval: ReturnType<typeof setInterval> | null = null;
     let ticks = 0;
     tickInterval = setInterval(() => {
       audioService.playSpinTick();
