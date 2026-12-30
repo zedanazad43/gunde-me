@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { CARTOON_EPISODES, KURDISH_ALPHABET, CompanionGuide } from '../content/language.ts';
 import { CartoonEpisode, VillageActionHotspot, AlphabetLetter } from '../types.ts';
 import { audioService } from '../content/audio.ts';
-import { Volume2, Sparkles, Film, Play, BookOpen, CheckCircle2, Award } from 'lucide-react';
+import { Volume2, Sparkles, Film, Play, CheckCircle2, Award } from 'lucide-react';
 
 interface JourneyViewProps {
   companion: CompanionGuide;
@@ -10,7 +10,7 @@ interface JourneyViewProps {
   onRewardCoins?: (amount: number) => void;
 }
 
-export const JourneyView: React.FC<JourneyViewProps> = ({ companion, setSpeechBubble, onRewardCoins }) => {
+export const JourneyView: React.FC<JourneyViewProps> = ({ setSpeechBubble, onRewardCoins }) => {
   const [selectedEpIndex, setSelectedEpIndex] = useState(0);
   const [activeHotspot, setActiveHotspot] = useState<VillageActionHotspot | null>(null);
   const [activeLetter, setActiveLetter] = useState<AlphabetLetter | null>(null);
