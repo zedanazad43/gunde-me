@@ -1,0 +1,43 @@
+name: audit-fixes
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Apply fixes, build and push branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b audit-fixes
+          echo 'bm9kZV9tb2R1bGVzLwpkaXN0LwouZW52Ci5lbnYuKgohLmVudi5leGFtcGxlCioubG9nCi5EU19TdG9yZQphbmRyb2lkLy5ncmFkbGUvCmFuZHJvaWQvYnVpbGQvCmFuZHJvaWQvYXBwL2J1aWxkLwphbmRyb2lkL2xvY2FsLnByb3BlcnRpZXMK' | base64 -d > .gitignore
+          echo 'PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CgogICAgPHVzZXMtcGVybWlzc2lvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQucGVybWlzc2lvbi5JTlRFUk5FVCIgLz4KICAgIDx1c2VzLXBlcm1pc3Npb24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLnBlcm1pc3Npb24uTU9ESUZZX0FVRElPX1NFVFRJTkdTIiAvPgoKICAgIDxhcHBsaWNhdGlvbgogICAgICAgIGFuZHJvaWQ6YWxsb3dCYWNrdXA9InRydWUiCiAgICAgICAgYW5kcm9pZDppY29uPSJAbWlwbWFwL2ljX2xhdW5jaGVyIgogICAgICAgIGFuZHJvaWQ6bGFiZWw9IkBzdHJpbmcvYXBwX25hbWUiCiAgICAgICAgYW5kcm9pZDpyb3VuZEljb249IkBtaXBtYXAvaWNfbGF1bmNoZXJfcm91bmQiCiAgICAgICAgYW5kcm9pZDpzdXBwb3J0c1J0bD0iZmFsc2UiCiAgICAgICAgYW5kcm9pZDp0aGVtZT0iQHN0eWxlL0FwcFRoZW1lIj4KCiAgICAgICAgPGFjdGl2aXR5CiAgICAgICAgICAgIGFuZHJvaWQ6Y29uZmlnQ2hhbmdlcz0ib3JpZW50YXRpb258a2V5Ym9hcmRIaWRkZW58a2V5Ym9hcmR8c2NyZWVuU2l6ZXxsb2NhbGV8c21hbGxlc3RTY3JlZW5TaXplfHNjcmVlbkxheW91dHx1aU1vZGUiCiAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0iLk1haW5BY3Rpdml0eSIKICAgICAgICAgICAgYW5kcm9pZDpsYWJlbD0iQHN0cmluZy90aXRsZV9hY3Rpdml0eV9tYWluIgogICAgICAgICAgICBhbmRyb2lkOnRoZW1lPSJAc3R5bGUvQXBwVGhlbWUuTm9BY3Rpb25CYXJMYXVuY2giCiAgICAgICAgICAgIGFuZHJvaWQ6bGF1bmNoTW9kZT0ic2luZ2xlVGFzayIKICAgICAgICAgICAgYW5kcm9pZDpleHBvcnRlZD0idHJ1ZSIKICAgICAgICAgICAgYW5kcm9pZDpzY3JlZW5PcmllbnRhdGlvbj0icG9ydHJhaXQiPgoKICAgICAgICAgICAgPGludGVudC1maWx0ZXI+CiAgICAgICAgICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLk1BSU4iIC8+CiAgICAgICAgICAgICAgICA8Y2F0ZWdvcnkgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5jYXRlZ29yeS5MQVVOQ0hFUiIgLz4KICAgICAgICAgICAgPC9pbnRlbnQtZmlsdGVyPgoKICAgICAgICA8L2FjdGl2aXR5PgoKICAgIDwvYXBwbGljYXRpb24+Cgo8L21hbmlmZXN0Pgo=' | base64 -d > android/app/src/main/AndroidManifest.xml
+          echo 'cGFja2FnZSBtZS5ndW5kZS5hcHA7CgppbXBvcnQgYW5kcm9pZC5vcy5CdW5kbGU7CmltcG9ydCBhbmRyb2lkLndlYmtpdC5XZWJTZXR0aW5nczsKaW1wb3J0IGFuZHJvaWQud2Via2l0LldlYlZpZXc7CmltcG9ydCBhbmRyb2lkLndlYmtpdC5XZWJWaWV3Q2xpZW50OwppbXBvcnQgYW5kcm9pZHguYWN0aXZpdHkuT25CYWNrUHJlc3NlZENhbGxiYWNrOwppbXBvcnQgYW5kcm9pZHguYXBwY29tcGF0LmFwcC5BcHBDb21wYXRBY3Rpdml0eTsKCnB1YmxpYyBjbGFzcyBNYWluQWN0aXZpdHkgZXh0ZW5kcyBBcHBDb21wYXRBY3Rpdml0eSB7CiAgICBwcml2YXRlIFdlYlZpZXcgd2ViVmlldzsKCiAgICBAT3ZlcnJpZGUKICAgIHByb3RlY3RlZCB2b2lkIG9uQ3JlYXRlKEJ1bmRsZSBzYXZlZEluc3RhbmNlU3RhdGUpIHsKICAgICAgICBzdXBlci5vbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGUpOwoKICAgICAgICB3ZWJWaWV3ID0gbmV3IFdlYlZpZXcodGhpcyk7CiAgICAgICAgc2V0Q29udGVudFZpZXcod2ViVmlldyk7CgogICAgICAgIFdlYlNldHRpbmdzIHNldHRpbmdzID0gd2ViVmlldy5nZXRTZXR0aW5ncygpOwogICAgICAgIHNldHRpbmdzLnNldEphdmFTY3JpcHRFbmFibGVkKHRydWUpOwogICAgICAgIHNldHRpbmdzLnNldERvbVN0b3JhZ2VFbmFibGVkKHRydWUpOwogICAgICAgIHNldHRpbmdzLnNldE1lZGlhUGxheWJhY2tSZXF1aXJlc1VzZXJHZXN0dXJlKGZhbHNlKTsKICAgICAgICBzZXR0aW5ncy5zZXRBbGxvd0ZpbGVBY2Nlc3ModHJ1ZSk7CiAgICAgICAgc2V0dGluZ3Muc2V0QWxsb3dDb250ZW50QWNjZXNzKHRydWUpOwoKICAgICAgICB3ZWJWaWV3LnNldFdlYlZpZXdDbGllbnQobmV3IFdlYlZpZXdDbGllbnQoKSk7CgogICAgICAgIC8vIExvYWQgYnVuZGxlZCBzdGFuZGFsb25lIG9mZmxpbmUgS3VyZGlzaCBsZWFybmluZyBnYW1lCiAgICAgICAgd2ViVmlldy5sb2FkVXJsKCJmaWxlOi8vL2FuZHJvaWRfYXNzZXQvc3RhbmRhbG9uZS5odG1sIik7CgogICAgICAgIGdldE9uQmFja1ByZXNzZWREaXNwYXRjaGVyKCkuYWRkQ2FsbGJhY2sodGhpcywgbmV3IE9uQmFja1ByZXNzZWRDYWxsYmFjayh0cnVlKSB7CiAgICAgICAgICAgIEBPdmVycmlkZQogICAgICAgICAgICBwdWJsaWMgdm9pZCBoYW5kbGVPbkJhY2tQcmVzc2VkKCkgewogICAgICAgICAgICAgICAgaWYgKHdlYlZpZXcuY2FuR29CYWNrKCkpIHsKICAgICAgICAgICAgICAgICAgICB3ZWJWaWV3LmdvQmFjaygpOwogICAgICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgICAgICBzZXRFbmFibGVkKGZhbHNlKTsKICAgICAgICAgICAgICAgICAgICBnZXRPbkJhY2tQcmVzc2VkRGlzcGF0Y2hlcigpLm9uQmFja1ByZXNzZWQoKTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIH0pOwogICAgfQp9Cg==' | base64 -d > android/app/src/main/java/me/gunde/app/MainActivity.java
+          echo 'aW1wb3J0IGZzIGZyb20gJ2ZzJzsKaW1wb3J0IHBhdGggZnJvbSAncGF0aCc7CmltcG9ydCB7IGZpbGVVUkxUb1BhdGggfSBmcm9tICd1cmwnOwoKY29uc3QgcHJvamVjdERpciA9IHBhdGgucmVzb2x2ZShwYXRoLmRpcm5hbWUoZmlsZVVSTFRvUGF0aChpbXBvcnQubWV0YS51cmwpKSwgJy4uJyk7CmNvbnN0IHNyYyA9IHBhdGguam9pbihwcm9qZWN0RGlyLCAnc3RhbmRhbG9uZS5odG1sJyk7CmNvbnN0IGRlc3QgPSBwYXRoLmpvaW4ocHJvamVjdERpciwgJ2FuZHJvaWQnLCAnYXBwJywgJ3NyYycsICdtYWluJywgJ2Fzc2V0cycsICdzdGFuZGFsb25lLmh0bWwnKTsKCmZzLm1rZGlyU3luYyhwYXRoLmRpcm5hbWUoZGVzdCksIHsgcmVjdXJzaXZlOiB0cnVlIH0pOwpmcy5jb3B5RmlsZVN5bmMoc3JjLCBkZXN0KTsKY29uc29sZS5sb2coJ1NVQ0NFU1M6IFN5bmNocm9uaXplZCBzdGFuZGFsb25lLmh0bWwgdG8gYW5kcm9pZC9hcHAvc3JjL21haW4vYXNzZXRzL3N0YW5kYWxvbmUuaHRtbCcpOwo=' | base64 -d > scripts/sync_android_assets.js
+          git rm -r --cached node_modules
+          rm -rf node_modules
+          npm install --no-audit --no-fund
+          npm run build
+          npm test
+          curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.2-bin.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          (cd android && /tmp/gradle-8.2/bin/gradle wrapper --gradle-version 8.2 --no-daemon && ./gradlew assembleDebug --no-daemon)
+          git rm -f .github/workflows/audit-fixes.yml
+          git add -A
+          git commit -m "chore: untrack node_modules, add lockfile and Gradle wrapper, fix Android back handling and asset sync"
+          git push origin audit-fixes
